@@ -1,0 +1,42 @@
+/* Using a general font for the body */
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Status badge styling */
+.status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: baseline;
+}
+
+.status-shipped {
+    color: #065f46; /* green-900 */
+    background-color: #d1fae5; /* green-100 */
+}
+
+.status-processing {
+    color: #9a3412; /* orange-900 */
+    background-color: #ffedd5; /* orange-100 */
+}
+
+.status-pending {
+    color: #92400e; /* amber-900 */
+    background-color: #fef3c7; /* amber-100 */
+}
+
+.status-cancelled, .status-failed {
+    color: #991b1b; /* red-900 */
+    background-color: #fee2e2; /* red-100 */
+}
+
+.status-delivered {
+    color: #1e40af; /* blue-900 */
+    background-color: #dbeafe; /* blue-100 */
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Processed Results</title>
+    <link rel="stylesheet" href="results.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 font-sans">
+
+    <div class="container mx-auto p-4 sm:p-6 lg:p-8">
+        
+        <header class="mb-6">
+            <h1 class="text-3xl font-bold text-gray-800">View Results</h1>
+            <p class="text-gray-500 mt-1">Browse, filter, and search the merged customer transaction data.</p>
+        </header>
+
+        <div class="bg-white rounded-xl shadow-md p-4 sm:p-6">
+            <!-- Filter and Controls Section -->
+            <div class="filter-controls grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-5">
+                <div class="lg:col-span-2">
+                    <input type="text" id="searchInput" placeholder="Search by Customer ID, Name..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <select id="categoryFilter" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+                        <option value="all">All Product Categories</option>
+                    </select>
+                </div>
+                <div>
+                    <select id="statusFilter" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+                        <option value="all">All Order Statuses</option>
+                    </select>
+                </div>
+                <div class="flex items-center gap-2">
+                     <button id="downloadBtn" class="w-full bg-green-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-green-600 transition duration-300">Download</button>
+                </div>
+            </div>
+
+            <!-- Table Section -->
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Transaction ID</th>
+                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Customer ID</th>
+                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Name</th>
+                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Transaction Date</th>
+                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Product Category</th>
+                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Amount</th>
+                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Order Status</th>
+                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Source File</th>
+                        </tr>
+                    </thead>
+                    <tbody id="results-table-body" class="bg-white divide-y divide-gray-200">
+                        <!-- Rows will be injected here by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+             <div id="no-results" class="text-center py-10 text-gray-500 hidden">
+                <p class="text-lg">No results found.</p>
+                <p>Try adjusting your search or filters.</p>
+            </div>
+
+
+            <!-- Pagination Section -->
+            <div id="pagination-controls" class="flex items-center justify-between mt-6 px-2">
+                <span id="record-count" class="text-sm text-gray-600"></span>
+                <div class="flex items-center gap-2">
+                    <button id="prev-page" class="px-3 py-1 border rounded-md bg-white hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed">&laquo; Prev</button>
+                    <span id="page-numbers" class="text-sm"></span>
+                    <button id="next-page" class="px-3 py-1 border rounded-md bg-white hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed">Next &raquo;</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="results.js"></script>
+</body>
+</html>
